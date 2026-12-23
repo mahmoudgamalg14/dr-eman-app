@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c5a50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>الترجمة الفورية لدكتورة إيمان الأحمر</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="الترجمة الفورية">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+
+:root{
+  --bg:#f4f2ec;
+  --surface:#fffdf8;
+  --surface-2:#faf8f1;
+  --ink:#17211f;
+  --ink-2:#3f4e4a;
+  --muted:#6c7a74;
+  --line:#e4e0d5;
+  --line-2:#d6d1c3;
+  --brand:#0c5a50;
+  --brand-2:#0a4a42;
+  --brand-soft:#e9f1ed;
+  --gold:#a5874e;
+  --danger:#9d3529;
+  --r:16px;
+  --shadow:0 1px 2px rgba(23,33,31,.05), 0 10px 30px -22px rgba(23,33,31,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+h1,h2,h3,p,ul{margin:0}
+a{color:var(--brand-2)}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:8px}
+
+/* ---------- header ---------- */
+.top{position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
+.top-in{max-width:560px; margin:0 auto; padding:13px 16px 0; display:flex; align-items:center; gap:11px}
+.mark{width:36px; height:36px; flex:0 0 auto; display:block}
+.brand-txt{min-width:0}
+.brand-txt h1{font-size:16.5px; font-weight:700; letter-spacing:-.2px; line-height:1.35}
+.brand-sub{margin:1px 0 0; font-size:12.5px; color:var(--muted); line-height:1.3}
+.seg{max-width:560px; margin:11px auto 0; padding:0 16px 11px; display:flex; gap:4px}
+.seg-btn{flex:1; border:0; background:transparent; color:var(--ink-2); font-size:14.5px; padding:9px 4px; border-radius:10px; cursor:pointer; transition:background .15s,color .15s}
+.seg-btn.is-on{background:var(--surface); color:var(--brand-2); font-weight:600; box-shadow:0 1px 2px rgba(23,33,31,.07)}
+.seg{background:transparent}
+.seg-wrap{background:#eae6db; border-radius:12px; padding:4px; margin:11px auto 11px; max-width:528px; display:flex; gap:4px}
+
+/* ---------- layout ---------- */
+main{max-width:560px; margin:0 auto; padding:14px 16px 28px}
+.screen{animation:fade .18s ease-out}
+.screen[hidden]{display:none}
+@keyframes fade{from{opacity:.4} to{opacity:1}}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
+.card + .card{margin-top:12px}
+
+/* ---------- language bar ---------- */
+.langbar{display:grid; grid-template-columns:1fr 46px 1fr; gap:8px; align-items:center; margin-bottom:12px}
+.langbtn{display:flex; align-items:center; justify-content:space-between; gap:6px; height:46px; padding:0 12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; font-size:14.5px; color:var(--ink); cursor:pointer}
+.langbtn span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.langbtn .chev{flex:0 0 auto; color:var(--muted)}
+.swapbtn{width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--brand-2); display:grid; place-items:center; cursor:pointer}
+.swapbtn:active{transform:scale(.96)}
+
+/* ---------- text areas ---------- */
+textarea{width:100%; border:0; background:transparent; color:var(--ink); font:inherit; font-size:17px; line-height:1.75;
+  padding:15px 15px 4px; resize:none; outline:none; min-height:112px; display:block; overflow:hidden}
+textarea::placeholder{color:#9aa6a0}
+.out{padding:15px 15px 4px; min-height:112px; font-size:17.5px; line-height:1.75; white-space:pre-wrap; word-break:break-word}
+.out.is-empty{color:#9aa6a0; font-size:15px; line-height:1.6}
+.out.is-busy{color:var(--muted)}
+.cardbar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px 8px; border-top:1px solid var(--surface-2)}
+.meta{font-size:12px; color:var(--muted); padding-inline-start:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar-actions{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+.ghost{border:0; background:transparent; color:var(--ink-2); font-size:13.5px; padding:9px 11px; border-radius:10px; cursor:pointer; min-height:40px}
+.ghost:active{background:var(--brand-soft)}
+.ghost[disabled]{color:#b3bcb7; cursor:default}
+.primary{border:0; background:var(--brand); color:#fff; font-size:13.5px; font-weight:600; padding:10px 15px; border-radius:10px; cursor:pointer; min-height:40px}
+.primary:active{background:var(--brand-2)}
+.primary[disabled]{background:#c3cec9; cursor:default}
+.hint{margin:11px 4px 0; font-size:12px; color:var(--muted); line-height:1.6}
+
+/* ---------- language sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:60; display:none}
+.sheet.is-on{display:block}
+.sheet-bg{position:absolute; inset:0; background:rgba(23,33,31,.34)}
+.sheet-body{position:absolute; inset-inline:0; bottom:0; max-height:82vh; background:var(--surface); border-radius:18px 18px 0 0; display:flex; flex-direction:column; box-shadow:0 -12px 40px -20px rgba(23,33,31,.5)}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px 8px}
+.sheet-head h2{font-size:15.5px; font-weight:600}
+.sheet-search{margin:0 16px 8px; display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:11px; padding:0 11px}
+.sheet-search input{flex:1; border:0; background:transparent; font:inherit; font-size:14.5px; padding:11px 0; outline:none; color:var(--ink)}
+.sheet-list{overflow-y:auto; padding:4px 8px 18px; -webkit-overflow-scrolling:touch}
+.lang-row{display:flex; align-items:center; justify-content:space-between; width:100%; border:0; background:transparent; padding:13px 12px; border-radius:11px; font-size:15px; color:var(--ink); cursor:pointer; text-align:start}
+.lang-row:active{background:var(--brand-soft)}
+.lang-row.is-on{background:var(--brand-soft); color:var(--brand-2); font-weight:600}
+.lang-row .native{color:var(--muted); font-size:12.5px; margin-inline-start:8px; font-weight:400}
+
+/* ---------- chat ---------- */
+.chatlist{padding-bottom:8px}
+.msg{display:flex; margin:10px 0}
+.msg.user{justify-content:flex-start}
+.msg.bot{justify-content:flex-end}
+.bubble{max-width:87%; padding:11px 14px; border-radius:15px; font-size:15.5px; line-height:1.75; white-space:pre-wrap; word-break:break-word}
+.msg.user .bubble{background:var(--brand); color:#fff; border-end-end-radius:5px}
+.msg.bot .bubble{background:var(--surface); border:1px solid var(--line); color:var(--ink); border-end-start-radius:5px; box-shadow:var(--shadow)}
+.msg-tools{display:flex; gap:2px; margin-top:2px; justify-content:flex-end}
+.msg-tools .ghost{font-size:12px; padding:6px 8px; min-height:32px; color:var(--muted)}
+.typing{display:inline-flex; gap:4px; align-items:center; height:20px}
+.typing i{width:6px; height:6px; border-radius:50%; background:var(--muted); opacity:.45; animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.16s}
+.typing i:nth-child(3){animation-delay:.32s}
+@keyframes blink{0%,80%,100%{opacity:.25; transform:translateY(0)} 40%{opacity:.9; transform:translateY(-2px)}}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-size:13px; padding:9px 13px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.chip:active{background:var(--brand-soft)}
+.composer{position:sticky; bottom:0; display:flex; align-items:flex-end; gap:8px; padding:10px 0 12px; background:var(--bg); border-top:1px solid var(--line); margin-top:6px}
+.composer textarea{flex:1; min-height:46px; max-height:132px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:15.5px; line-height:1.5}
+.send{flex:0 0 auto; width:46px; height:46px; border-radius:50%; border:0; background:var(--brand); color:#fff; display:grid; place-items:center; cursor:pointer}
+.send[disabled]{background:#c3cec9}
+.send svg{transform:scaleX(-1)}
+.chat-note{font-size:12px; color:var(--muted); text-align:center; padding:10px 8px 0; line-height:1.6}
+
+/* ---------- about ---------- */
+.sec{margin-bottom:14px}
+.sec-title{font-size:13px; font-weight:600; color:var(--muted); letter-spacing:.2px; margin:0 4px 8px}
+.about-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
+.about-hero{padding:20px 18px 18px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,var(--brand-soft),var(--surface))}
+.about-hero h2{font-size:18px; font-weight:700; margin-bottom:2px}
+.about-hero p{font-size:13px; color:var(--muted)}
+.about-hero .role{font-size:12.5px; color:var(--gold); margin-top:6px; letter-spacing:.3px}
+.row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-top:1px solid var(--line); text-decoration:none; color:inherit}
+.row:first-child{border-top:0}
+.row .k{font-size:13.5px; color:var(--muted); flex:0 0 auto}
+.row .v{font-size:14.5px; color:var(--ink); text-align:end; word-break:break-word; direction:ltr}
+.row .v.ar{direction:rtl}
+.row .v b{font-weight:600}
+.about-body{padding:16px 18px; font-size:14.5px; color:var(--ink-2); line-height:1.8}
+.about-body p + p{margin-top:9px}
+.about-body ul{margin:6px 18px 0 0; padding:0; font-size:14.5px}
+.about-body li{margin-bottom:5px}
+.wa{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 16px; text-decoration:none; color:inherit; border-top:1px solid var(--line)}
+.wa-l{display:flex; align-items:center; gap:11px; min-width:0}
+.wa-ic{width:38px; height:38px; border-radius:11px; background:var(--brand-soft); color:var(--brand-2); display:grid; place-items:center; flex:0 0 auto}
+.wa-t{min-width:0}
+.wa-t b{display:block; font-size:14.5px; font-weight:600}
+.wa-t span{display:block; font-size:12.5px; color:var(--muted)}
+.wa-num{font-size:15px; color:var(--brand-2); font-weight:600; letter-spacing:.4px; white-space:nowrap}
+.dev{padding:16px 18px; border-top:1px solid var(--line)}
+.dev-name{font-size:15px; font-weight:600}
+.dev-sub{font-size:12.5px; color:var(--muted); margin-top:2px}
+.footnote{padding:14px 18px 16px; font-size:12px; color:var(--muted); line-height:1.7; border-top:1px solid var(--line)}
+.ver{text-align:center; font-size:11.5px; color:#9aa6a0; margin-top:16px}
+
+/* ---------- admin ---------- */
+.notice{border:1px solid #e7d9b6; background:#fbf5e6; color:#6b5320; border-radius:12px; padding:12px 14px; font-size:12.8px; line-height:1.7; margin-bottom:12px}
+.notice b{color:#58430f}
+.field{display:block; margin-bottom:12px}
+.field label{display:block; font-size:13px; color:var(--ink-2); margin-bottom:6px}
+.field input{width:100%; height:46px; border:1px solid var(--line-2); border-radius:11px; background:var(--surface); padding:0 13px; font:inherit; font-size:15px; color:var(--ink); outline:none}
+.field input:focus{border-color:var(--brand)}
+.field .sub{font-size:11.5px; color:var(--muted); margin-top:5px}
+.admin-actions{display:flex; gap:8px; margin-top:4px}
+.btn-wide{flex:1; height:46px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); font-size:14.5px; cursor:pointer}
+.btn-wide.pri{background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600}
+.btn-wide.pri:active{background:var(--brand-2)}
+.err{color:var(--danger); font-size:12.5px; margin-top:8px; min-height:18px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; direction:ltr; text-align:left; word-break:break-all; background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:9px 10px; margin-top:8px; color:var(--ink-2)}
+.lock-row{display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:1px solid var(--line); background:transparent; border-inline:0; border-bottom:0; width:100%; text-align:start; font-size:13.5px; color:var(--muted); cursor:pointer}
+.lock-row .grow{flex:1}
+.lock-row svg{color:var(--muted)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; inset-inline:0; bottom:22px; margin:0 auto; width:max-content; max-width:88vw; background:#17211f; color:#f4f2ec;
+  font-size:13.5px; padding:11px 16px; border-radius:12px; opacity:0; transform:translateY(10px); transition:opacity .2s, transform .2s; pointer-events:none; z-index:80; line-height:1.5; text-align:center}
+.toast.is-on{opacity:1; transform:translateY(0)}
+@media (min-width:600px){ body{font-size:16.5px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+
+/* ---------- learning screens ---------- */
+.lead{padding:16px 18px; font-size:14.5px; color:var(--ink-2); line-height:1.8}
+.lead b{color:var(--brand-2)}
+.pair{background:var(--surface); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); overflow:hidden; max-width:92%}
+.msg.bot .pair{border-end-start-radius:5px}
+.pane{padding:12px 14px; font-size:15.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word}
+.pane + .pane{border-top:1px solid var(--line)}
+.pane .lbl{display:block; font-size:11px; letter-spacing:.4px; color:var(--muted); margin-bottom:4px}
+.pane.ar{direction:rtl; text-align:start}
+.pane.en{direction:ltr; text-align:left; font-size:15.5px; color:var(--ink)}
+.pane.en .lbl{text-align:left}
+.visual{display:flex; align-items:center; gap:11px; padding:11px 14px; background:var(--brand-soft); border-bottom:1px solid var(--line); direction:rtl}
+.visual .emo{font-size:40px; line-height:1.1; flex:0 0 auto}
+.visual .cap{font-size:12.5px; color:var(--brand-2); line-height:1.55}
+.en-line{display:flex; align-items:flex-start; gap:9px; direction:ltr; text-align:left}
+.en-line + .en-line{margin-top:7px}
+.en-line .txt{flex:1; min-width:0}
+.spk{flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line-2); background:var(--surface); color:var(--brand-2); display:grid; place-items:center; cursor:pointer; padding:0; margin-top:-4px}
+.spk:active,.spk.is-on{background:var(--brand); color:#fff; border-color:var(--brand)}
+.spk svg{display:block}
+.spk-wide{width:auto; height:32px; border-radius:999px; padding:0 11px; gap:6px; display:inline-flex; align-items:center; font-size:12.5px; font-family:inherit; direction:rtl; margin-top:2px}
+.spk-wide span{white-space:nowrap}
+.sound-btn{margin-inline-start:auto; flex:0 0 auto; width:38px; height:38px; border-radius:11px; border:1px solid var(--line-2); background:var(--surface); color:var(--brand-2); display:grid; place-items:center; cursor:pointer; padding:0}
+.sound-btn.is-off{color:var(--muted); background:var(--surface-2)}
+.sound-btn svg{display:block}
+.row.as-btn{width:100%; border:0; background:transparent; font:inherit; cursor:pointer; text-align:start}
+.row.as-btn .v{color:var(--brand-2); font-weight:600}
+.row.as-btn.is-off .v{color:var(--muted)}
+.corr{margin:0; padding:10px 14px; background:var(--brand-soft); color:var(--brand-2); font-size:15px; direction:ltr; text-align:left; font-weight:600; border-bottom:1px solid var(--line)}
+.corr .lbl{display:block; font-size:11px; letter-spacing:.4px; color:var(--brand-2); opacity:.75; margin-bottom:3px; font-weight:400; direction:rtl; text-align:right}
+.levels{display:flex; gap:6px; background:#eae6db; border-radius:12px; padding:4px; margin-bottom:10px}
+.levels button{flex:1; border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:13.5px; padding:9px 4px; border-radius:9px; cursor:pointer}
+.levels button.is-on{background:var(--surface); color:var(--brand-2); font-weight:600; box-shadow:0 1px 2px rgba(23,33,31,.07)}
+.kinds{display:flex; gap:7px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none}
+.kinds::-webkit-scrollbar{display:none}
+.kind{flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-size:13px; padding:8px 13px; border-radius:999px; cursor:pointer}
+.kind.is-on{background:var(--brand); border-color:var(--brand); color:#fff}
+.startbar{display:flex; gap:8px; margin-bottom:12px}
+.startbar .primary{flex:1; height:46px; border-radius:12px; font-size:14.5px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="11" fill="#0c5a50"/>
+      <text x="20" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#f6f3ea" text-anchor="middle">A</text>
+    </svg>
+    <div class="brand-txt">
+      <h1>الترجمة الفورية لدكتورة إيمان الأحمر</h1>
+      <p class="brand-sub">شرح وتدريب على الإنجليزية، بالعربي والإنجليزي</p>
+    </div>
+    <button class="sound-btn" id="soundTop" type="button" aria-pressed="true" aria-label="تشغيل أو كتم أصوات التشجيع"></button>
+  </div>
+  <div class="seg-wrap" role="tablist" aria-label="أقسام التطبيق">
+    <button class="seg-btn is-on" data-tab="teacher" role="tab" aria-selected="true" type="button">المدرّسة</button>
+    <button class="seg-btn" data-tab="student" role="tab" aria-selected="false" type="button">الطالب</button>
+    <button class="seg-btn" data-tab="about" role="tab" aria-selected="false" type="button">عن التطبيق</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ TEACHER ============ -->
+  <section id="screen-teacher" class="screen" role="tabpanel">
+    <div class="card" style="margin-bottom:12px">
+      <div class="lead"><b>اسأل عن أي كلمة أو قاعدة</b>، أو اكتب جملة إنجليزي وأنا أصحّحها وأقول السبب. الرد دايمًا بالعربي، ومعه الإنجليزي في نفس البطاقة.</div>
+    </div>
+    <div class="chips" id="teacherChips">
+      <button class="chip" type="button" data-fill="اشرح الفرق بين in و on ببساطة">in / on</button>
+      <button class="chip" type="button" data-fill="صحّح: I go to school yesterday">صحّح جملة</button>
+      <button class="chip" type="button" data-fill="اشرح present perfect ببساطة">present perfect</button>
+      <button class="chip" type="button" data-fill="إيه معنى although؟">معنى كلمة</button>
+    </div>
+    <div id="teacherList" class="chatlist" aria-live="polite"></div>
+    <div class="composer">
+      <textarea id="teacherInput" rows="1" placeholder="اكتب كلمة أو جملة…" dir="auto"></textarea>
+      <button id="teacherSend" class="send" type="button" aria-label="إرسال">
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 17 3.5 13.5 17 9.5 11.5 3 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="chat-note">المحادثة لا تُحفظ؛ تختفي عند إغلاق الصفحة.</p>
+  </section>
+
+  <!-- ============ STUDENT ============ -->
+  <section id="screen-student" class="screen" role="tabpanel" hidden>
+    <div class="card" style="padding:14px; margin-bottom:12px">
+      <div class="levels" id="levels">
+        <button type="button" data-level="beginner" class="is-on">مبتدئ</button>
+        <button type="button" data-level="intermediate">متوسط</button>
+        <button type="button" data-level="advanced">متقدم</button>
+      </div>
+      <div class="kinds" id="kinds">
+        <button type="button" class="kind is-on" data-kind="words">كلمات</button>
+        <button type="button" class="kind" data-kind="correct">تصحيح جملة</button>
+        <button type="button" class="kind" data-kind="qa">سؤال وجواب</button>
+      </div>
+      <div class="startbar">
+        <button class="primary" id="startPractice" type="button">ابدأ تدريب جديد</button>
+      </div>
+    </div>
+    <div id="studentList" class="chatlist" aria-live="polite"></div>
+    <div class="composer">
+      <textarea id="studentInput" rows="1" placeholder="اكتب إجابتك…" dir="auto"></textarea>
+      <button id="studentSend" class="send" type="button" aria-label="إرسال">
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 17 3.5 13.5 17 9.5 11.5 3 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="chat-note">التدريب لا يُحفظ؛ يختفي عند إغلاق الصفحة.</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="screen-about" class="screen" role="tabpanel" hidden>
+    <div class="sec">
+      <h2 class="sec-title">عن التطبيق</h2>
+      <div class="about-card">
+        <div class="about-hero">
+          <h2>الترجمة الفورية لدكتورة إيمان الأحمر</h2>
+          <p>تطبيق لتعلّم الإنجليزية: شرح مبسّط بالمصري لكل كلمة أو قاعدة، وتدريب قصير على مستوى الطالب، بالعربي والإنجليزي معًا.</p>
+          <div class="role">مالكة التطبيق · دكتورة ايمان الأحمر</div>
+        </div>
+        <a class="row" href="mailto:Aleman201451@gmail.com">
+          <span class="k">البريد الإداري</span>
+          <span class="v">Aleman201451@gmail.com</span>
+        </a>
+        <div class="row">
+          <span class="k">وضع المدرّسة</span>
+          <span class="v ar">شرح كلمة أو قاعدة · تصحيح جملة</span>
+        </div>
+        <div class="row">
+          <span class="k">وضع الطالب</span>
+          <span class="v ar">كلمات · تصحيح · سؤال وجواب</span>
+        </div>
+        <button class="row as-btn" id="soundRow" type="button" aria-pressed="true">
+          <span class="k">أصوات التشجيع</span>
+          <span class="v ar" id="soundState">مشتغلة</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-title">كيف يعمل</h2>
+      <div class="about-card">
+        <div class="about-body">
+          <p>في «المدرّسة» اكتب كلمة أو قاعدة أو جملة إنجليزي، والرد يجي بالعربي ومعاه أمثلة إنجليزية. في «الطالب» تختار مستواك ونوع التمرين، وتجاوب، وتلاقي التصحيح والسبب.</p>
+          <ul>
+            <li>التطبيق مفتوح لأي شخص يفتحه، بلا تسجيل ولا حساب. شاشة «إعدادات المسؤول» للمالكة فقط.</li>
+            <li>الإجابات تحتاج اتصالًا بالإنترنت؛ لو الاتصال قطع يظهر تنبيه واضح وإعادة محاولة.</li>
+            <li>الأسئلة تُرسل إلى خدمة المساعد عبر وسيط التطبيق. لا تُدخل بيانات شخصية أو كلمات مرور.</li>
+            <li>التطبيق لا يحفظ سجلًا ولا يرسل شيئًا إلى المطوّر.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-title">المطوّر</h2>
+      <div class="about-card">
+        <div class="dev">
+          <div class="dev-name">م/ محمود جمال</div>
+          <div class="dev-sub">تطوير وبرمجة التطبيق</div>
+        </div>
+        <a class="wa" href="https://wa.me/201093151840" target="_blank" rel="noopener">
+          <span class="wa-l">
+            <span class="wa-ic">
+              <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.3 7.3 0 0 0-6.2 11.1L2.7 17l3.4-.9A7.3 7.3 0 1 0 10 2.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.4 7c.3-.6.7-.6 1-.1l.6 1c.1.3 0 .5-.2.7l-.4.4c.5 1 1.2 1.7 2.2 2.2l.4-.5c.2-.2.4-.3.7-.1l1 .6c.5.3.5.7-.1 1-1 .6-2.2.2-3.6-1.1-1.3-1.3-1.8-2.6-1.6-3.5Z" fill="currentColor"/></svg>
+            </span>
+            <span class="wa-t">
+              <b>واتساب المطوّر</b>
+              <span>للتواصل والدعم الفني</span>
+            </span>
+          </span>
+          <span class="wa-num">٠١٠٩٣١٥١٨٤٠</span>
+        </a>
+        <div class="footnote">
+          هذا التطبيق ملف واحد يعمل على الهاتف دون تثبيت. الإصدار ٢٫٠ · ديسمبر ٢٠٢٦
+        </div>
+        <button class="lock-row" id="adminLink" type="button">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.6 7V5.4a2.4 2.4 0 0 1 4.8 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="grow">إعدادات المسؤول</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="ver">الترجمة الفورية لدكتورة إيمان الأحمر · تطوير م/ محمود جمال</p>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="screen-admin" class="screen" role="tabpanel" hidden>
+    <button class="ghost" id="adminBack" type="button" style="margin-bottom:10px">رجوع</button>
+
+    <div class="notice">
+      <b>اقرأ هذا أولًا:</b> التطبيق منشور على الويب، والإجابات بتيجي من خدمة المساعد عن طريق وسيط. القفل هنا شاشة إعدادات محلية:
+      بيمنع اللي يفتح التطبيق من الدخول عليها، لكنه ما بيحميش أي بيانات، وأي شخص عنده خبرة يقدر يتخطّاه، لأن الشاشة كلها شغّالة جوه المتصفح.
+      التطبيق ما بيخزّنش بيانات المستخدمين على أي خادم. كلمة المرور تُحفظ كبصمة مشفّرة (PBKDF2-SHA256) على هذا الجهاز فقط، ولا تُحفظ كنص.
+    </div>
+
+    <div class="card" id="adminGate" style="padding:16px">
+      <div id="adminLoginBox">
+        <h2 style="font-size:16px;margin-bottom:4px">دخول المسؤول</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">للدخول إلى إعدادات التطبيق.</p>
+        <div class="field">
+          <label for="adminEmail">البريد الإداري</label>
+          <input id="adminEmail" type="email" inputmode="email" dir="ltr" value="Aleman201451@gmail.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="adminPass">كلمة المرور</label>
+          <input id="adminPass" type="password" dir="ltr" autocomplete="current-password">
+        </div>
+        <div class="admin-actions">
+          <button class="btn-wide pri" id="adminLoginBtn" type="button">دخول</button>
+        </div>
+        <p class="err" id="adminErr"></p>
+      </div>
+
+      <div id="adminSetupBox" hidden>
+        <h2 style="font-size:16px;margin-bottom:4px">ضبط كلمة المرور</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">لم تُضبط كلمة مرور على هذا الجهاز بعد. اكتبها مرة واحدة، وسيُحفظ أثرها المشفّر فقط.</p>
+        <div class="field">
+          <label for="setupPass1">كلمة المرور</label>
+          <input id="setupPass1" type="password" dir="ltr" autocomplete="new-password">
+          <div class="sub">٨ أحرف على الأقل.</div>
+        </div>
+        <div class="field">
+          <label for="setupPass2">تأكيد كلمة المرور</label>
+          <input id="setupPass2" type="password" dir="ltr" autocomplete="new-password">
+        </div>
+        <div class="admin-actions">
+          <button class="btn-wide pri" id="adminSetupBtn" type="button">حفظ وفتح الإعدادات</button>
+        </div>
+        <p class="err" id="adminSetupErr"></p>
+      </div>
+    </div>
+
+    <div id="adminBody" hidden>
+      <div class="card" style="padding:16px;margin-bottom:12px">
+        <h2 style="font-size:15.5px;margin-bottom:10px">حساب المسؤول</h2>
+        <div class="field">
+          <label>الاسم</label>
+          <input type="text" value="دكتورة ايمان الأحمر" readonly>
+        </div>
+        <div class="field">
+          <label>البريد الإداري</label>
+          <input type="email" dir="ltr" value="Aleman201451@gmail.com" readonly>
+        </div>
+        <div class="field">
+          <label for="adminKey">مفتاح Google AI Studio (اختياري)</label>
+          <input id="adminKey" type="password" dir="ltr" placeholder="يُترك فارغًا؛ الوسيط يعمل بدونه" autocomplete="off">
+          <div class="sub">التطبيق يستخدم وسيطًا يحمل المفتاح على السيرفر. الحقل هنا لتجاوزه بمفتاح خاص على هذا الجهاز فقط.</div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-wide pri" id="adminSaveKey" type="button">حفظ</button>
+          <button class="btn-wide" id="adminClearKey" type="button">مسح</button>
+        </div>
+        <p class="err" id="adminKeyMsg" style="color:var(--muted)"></p>
+      </div>
+
+      <div class="card" style="padding:16px;margin-bottom:12px">
+        <h2 style="font-size:15.5px;margin-bottom:8px">بصمة كلمة المرور</h2>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.7">انسخ هذه البصمة وأرسلها للمطوّر إذا أردت أن تعمل كلمة المرور نفسها على أي جهاز آخر. البصمة ليست كلمة المرور.</p>
+        <div class="mono" id="adminFingerprint">—</div>
+        <div class="admin-actions" style="margin-top:10px">
+          <button class="btn-wide" id="adminCopyFingerprint" type="button">نسخ البصمة</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px">
+        <h2 style="font-size:15.5px;margin-bottom:8px">بيانات الجهاز</h2>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.7">يمسح كلمة المرور المحفوظة والمفتاح الاختياري من هذا الجهاز.</p>
+        <div class="admin-actions" style="margin-top:10px">
+          <button class="btn-wide" id="adminLogout" type="button">خروج</button>
+          <button class="btn-wide" id="adminReset" type="button" style="color:var(--danger);border-color:#e2c9c4">مسح بيانات الجهاز</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="copySheet" aria-hidden="true">
+  <div class="sheet-bg" data-closecopy="1"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-label="نسخ النص">
+    <div class="sheet-head">
+      <h2>نسخ النص</h2>
+      <button class="ghost" type="button" data-closecopy="1">إغلاق</button>
+    </div>
+    <div style="padding:0 16px 18px">
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">النسخ التلقائي غير متاح على هذا الجهاز. حدّد النص وانسخه يدويًا.</p>
+      <textarea id="copySheetText" readonly dir="auto" style="border:1px solid var(--line);border-radius:11px;min-height:120px;background:var(--surface-2);padding:12px"></textarea>
+      <div class="admin-actions" style="margin-top:10px">
+        <button class="btn-wide pri" id="copySheetSelect" type="button">تحديد الكل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+(function () {
+  /* ---------------------------------------------------------
+     Config
+     --------------------------------------------------------- */
+  var PROXY_URL = "https://dr-ahmar-assistant.mahmoudgamal14.workers.dev/chat";
+  var BUILTIN_KEY = ""; /* personal build only */
+  var GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/";
+  var MODEL_CHAIN = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"];
+
+  var TEACHER_SYS = "أنت مدرّسة لغة إنجليزية مصرية خبرة، بتشرح للمصريين بالعامية المبسطة. "
+    + "اكتب ردك دايمًا بهذا الشكل بالحرف: سطر يبدأ بـ «ع:» فيه الشرح بالمصري في ٣ أسطر كحد أقصى، "
+    + "ثم سطر أو سطرين يبدأ كل منهما بـ «EN:» فيهما مثال إنجليزي قصير. "
+    + "لو المستخدم كتب جملة إنجليزية فيها غلط، ابدأ بسطر «صح:» فيه الجملة الصحيحة، ثم «ع:» فيه السبب، ثم «EN:» مثال. "
+    + "وفي آخر الرد ضيف سطرًا أخيرًا يبدأ بـ «VIS:» فيه إيموجي واحد أو اتنين يوضحوا معنى الكلمة أو القاعدة بصريًا (in/on مثلًا 📦⬆️)، وبعدهم «|» ووصف عربي قصير جدًا ٥ كلمات كحد أقصى. الإيموجي لازم يكون ليه علاقة مباشرة بالمعنى، وممنوع إيموجي عشوائي أو زينة. "
+    + "ماتتكلمش عن نفسك وماتقولش إنك نموذج لغوي.";
+
+  function studentSys(level, kind) {
+    var lv = level === "beginner" ? "مبتدئ" : level === "advanced" ? "متقدم" : "متوسط";
+    var kd = kind === "words" ? "كلمات ومفردات" : kind === "correct" ? "تصحيح جملة" : "سؤال وجواب";
+    return "أنت مدرّسة إنجليزية مصرية بتدرّب طالب مستواه " + lv + "، والتمرين من نوع " + kd + ". "
+      + "في كل رد اعرض تمرينًا واحدًا قصيرًا فقط: سطر «ع:» فيه المطلوب بالمصري، وسطر «EN:» فيه التمرين بالإنجليزي. "
+      + "ماتكتبش الإجابة. لو الطالب جاوب، ابدأ بـ «صح:» فيه الإجابة الصحيحة، ثم «ع:» فيه السبب باختصار، "
+      + "ثم «EN:» مثال، ثم اقترح تمرينًا جديدًا بنفس الشكل. خليك مختصر جدًا. "
+      + "وفي آخر الرد ضيف سطرًا أخيرًا يبدأ بـ «VIS:» فيه إيموجي واحد أو اتنين يوضحوا موضوع التمرين، وبعدهم «|» ووصف عربي قصير جدًا ٥ كلمات كحد أقصى. ممنوع إيموجي عشوائي.";
+  }
+
+  /* ---------------------------------------------------------
+     Helpers
+     --------------------------------------------------------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var AR_D = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function toAr(v) { return String(v).replace(/[0-9]/g, function (d) { return AR_D[+d]; }); }
+
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 3400);
+  }
+
+  var memStore = {};
+  var store = {
+    get: function (k) {
+      try { var v = window.localStorage.getItem(k); return v === null ? (k in memStore ? memStore[k] : null) : v; }
+      catch (e) { return (k in memStore) ? memStore[k] : null; }
+    },
+    set: function (k, v) { memStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { delete memStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function copyText(t) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { resolve(true); }, function () { resolve(legacyCopy(t)); });
+      } else { resolve(legacyCopy(t)); }
+    });
+  }
+  function legacyCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function openCopySheet(t) {
+    var sh = $("#copySheet");
+    if (!sh) { toast("تعذّر النسخ على هذا الجهاز"); return; }
+    var ta = $("#copySheetText");
+    ta.value = t;
+    sh.classList.add("is-on");
+    sh.setAttribute("aria-hidden", "false");
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 130);
+  }
+  $$("[data-closecopy]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var s = $("#copySheet");
+      s.classList.remove("is-on");
+      s.setAttribute("aria-hidden", "true");
+    });
+  });
+  var csBtn = $("#copySheetSelect");
+  if (csBtn) csBtn.addEventListener("click", function () { var ta = $("#copySheetText"); ta.focus(); ta.select(); });
+
+  function fetchJSON(url, opts, ms) {
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = null;
+    var o = { method: (opts && opts.method) || "GET", headers: (opts && opts.headers) || {} };
+    if (opts && opts.body) o.body = opts.body;
+    if (ctrl) o.signal = ctrl.signal;
+    if (ms) timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    return fetch(url, o).then(function (r) {
+      return r.text().then(function (txt) {
+        if (timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) { data = null; }
+        if (!r.ok) {
+          var err = new Error("http_" + r.status);
+          err.status = r.status; err.body = data || txt.slice(0, 300);
+          throw err;
+        }
+        if (data === null) throw new Error("bad_json");
+        return data;
+      });
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+
+  /* ---------------------------------------------------------
+     Reply parsing: «صح:» / «ع:» / «EN:»
+     --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     Speech: Web Speech API, only on a tap, never automatically
+     --------------------------------------------------------- */
+  var SPEAKER_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var ICON_SOUND_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var ICON_SOUND_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></svg>';
+
+  var speech = (function () {
+    var synth = window.speechSynthesis;
+    function voices() { try { return synth ? (synth.getVoices() || []) : []; } catch (e) { return []; } }
+    function pick(lang) {
+      var vs = voices();
+      if (!vs.length) return null;
+      var pre = String(lang || "en").slice(0, 2).toLowerCase();
+      var m = vs.filter(function (v) { return String(v.lang || "").toLowerCase().indexOf(pre) === 0; });
+      if (!m.length) return null;
+      if (pre === "en") {
+        var us = m.filter(function (v) { return /^en[-_]US$/i.test(v.lang); });
+        var gb = m.filter(function (v) { return /^en[-_]GB$/i.test(v.lang); });
+        return us[0] || gb[0] || m[0];
+      }
+      return m[0];
+    }
+    return {
+      supported: function () { return !!(synth && window.SpeechSynthesisUtterance); },
+      hasLang: function (lang) { return !!pick(lang); },
+      say: function (text, btn, lang) {
+        var body = String(text || "").trim();
+        if (!body) return false;
+        if (!this.supported()) return false;
+        var v = pick(lang);
+        if (!v) return false;
+        try { synth.cancel(); } catch (e) {}
+        var u = new SpeechSynthesisUtterance(body);
+        try { u.voice = v; } catch (e) {}
+        u.lang = (v && v.lang) || (String(lang || "en").toLowerCase().indexOf("ar") === 0 ? "ar-EG" : "en-US");
+        u.rate = 0.92; u.pitch = 1;
+        var prev = document.querySelector(".spk.is-on");
+        if (prev) prev.classList.remove("is-on");
+        if (btn) btn.classList.add("is-on");
+        u.onend = u.onerror = function () { if (btn) btn.classList.remove("is-on"); };
+        try { synth.speak(u); return true; } catch (e) { return false; }
+      },
+      speak: function (text, btn) {
+        if (!this.supported()) { toast("المتصفح ده مش بيدعم النطق. جرّب Chrome أو Safari."); return false; }
+        if (!this.hasLang("en")) {
+          toast("مفيش صوت إنجليزي على الجهاز. ثبّت صوت English من إعدادات الجهاز ← اللغة والنطق.");
+          return false;
+        }
+        return this.say(text, btn, "en");
+      },
+      stop: function () {
+        try { if (synth) synth.cancel(); } catch (e) {}
+        var p = document.querySelector(".spk.is-on");
+        if (p) p.classList.remove("is-on");
+      }
+    };
+  })();
+
+  /* Encouragement sounds: tones built in the browser, nothing downloaded, never automatic */
+  var SOUND_KEY = "tf.sound.v1";
+  var soundOn = (function () { var v = store.get(SOUND_KEY); return v === null || v === undefined ? true : String(v) !== "0"; })();
+  var actx = null;
+  function audioCtx() {
+    if (!actx) {
+      try { var C = window.AudioContext || window.webkitAudioContext; actx = C ? new C() : null; } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+    return actx;
+  }
+  function tone(freqs, dur, type, peak) {
+    var ctx = audioCtx();
+    if (!ctx) return false;
+    try {
+      var t0 = ctx.currentTime + 0.03;
+      freqs.forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = f;
+        var st = t0 + i * dur;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(peak, st + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(st); o.stop(st + dur + 0.03);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  function toneCorrect() { tone([523.25, 659.25, 783.99], 0.15, "sine", 0.10); }
+  function toneWrong() { tone([392.00, 329.63], 0.20, "triangle", 0.06); }
+
+  var PRAISE_AR = ["برافو! إجابة صح", "ممتاز! صح كده", "إجابة صح، كمل كده", "تسلم إيدك، صح", "صح تمامًا، برافو عليك"];
+  var RETRY_AR = ["قريب، جرّب تاني", "مش دقيق، جرّب كمان مرة", "قربت خالص، جرّب تاني", "مش مشكلة، جرّب تاني"];
+  var PRAISE_EN = ["Great job!", "Well done!", "Perfect, that's right!"];
+  var RETRY_EN = ["Almost, try again", "Not quite, try again", "Good try, one more time"];
+  var lastSaid = "";
+  function pickLine(list) {
+    var pool = list.filter(function (s) { return s !== lastSaid; });
+    if (!pool.length) pool = list;
+    var s = pool[Math.floor(Math.random() * pool.length)];
+    lastSaid = s;
+    return s;
+  }
+  function feedback(kind) {
+    if (!soundOn) return;
+    var arOk = speech.hasLang("ar");
+    var phrase = pickLine(kind === "correct" ? (arOk ? PRAISE_AR : PRAISE_EN) : (arOk ? RETRY_AR : RETRY_EN));
+    if (kind === "correct") toneCorrect(); else toneWrong();
+    setTimeout(function () { speech.say(phrase, null, arOk ? "ar" : "en"); }, kind === "correct" ? 460 : 420);
+  }
+  function paintSound() {
+    var st = $("#soundState");
+    if (st) st.textContent = soundOn ? "مشتغلة" : "مكتومة";
+    ["#soundTop", "#soundRow"].forEach(function (sel) {
+      var b = $(sel);
+      if (!b) return;
+      b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      b.classList.toggle("is-off", !soundOn);
+      if (sel === "#soundTop") b.innerHTML = soundOn ? ICON_SOUND_ON : ICON_SOUND_OFF;
+    });
+  }
+  function toggleSound() {
+    soundOn = !soundOn;
+    store.set(SOUND_KEY, soundOn ? "1" : "0");
+    speech.stop();
+    paintSound();
+    if (soundOn) toneCorrect();
+    toast(soundOn ? "أصوات التشجيع شغّالة" : "أصوات التشجيع مكتومة");
+  }
+
+  function speakBtn(text, label) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "spk" + (label ? " spk-wide" : "");
+    b.setAttribute("aria-label", "اسمع النطق الإنجليزي");
+    b.innerHTML = SPEAKER_SVG + (label ? "<span>" + label + "</span>" : "");
+    b.addEventListener("click", function (e) { e.stopPropagation(); speech.speak(text, b); });
+    return b;
+  }
+
+  function parseVis(v) {
+    if (!v) return null;
+    if (typeof v === "object") {
+      var e1 = String(v.emoji || v.emo || "").trim().slice(0, 12);
+      var c1 = String(v.caption || v.cap || "").trim().slice(0, 60);
+      return (e1 || c1) ? { emo: e1, cap: c1 } : null;
+    }
+    var parts = String(v).split("|");
+    var e2 = (parts[0] || "").trim().slice(0, 12);
+    var c2 = (parts[1] || "").trim().slice(0, 60);
+    return (e2 || c2) ? { emo: e2, cap: c2 } : null;
+  }
+
+  function parseReply(text) {
+    var out = { corr: "", ar: "", en: "", vis: "", res: "" };
+    var ar = [], en = [];
+    String(text || "").split(/\n+/).forEach(function (line) {
+      var t = line.trim();
+      if (!t) return;
+      if (/^ÙØªÙØ¬Ø©\s*[::]\s*/.test(t)) { out.res = /ØµØ­/.test(t) ? "correct" : "wrong"; return; }
+      if (/^VIS\s*[::]\s*/i.test(t)) { out.vis = t.replace(/^VIS\s*[::]\s*/i, "").trim(); return; }
+      if (/^صح\s*[::]\s*/.test(t)) { out.corr = t.replace(/^صح\s*[::]\s*/, "").trim(); return; }
+      if (/^(EN|En|en)\s*[::]\s*/.test(t)) { en.push(t.replace(/^(EN|En|en)\s*[::]\s*/, "").trim()); return; }
+      if (/^(ع|عربي|AR|Ar|ar)\s*[::]\s*/.test(t)) { ar.push(t.replace(/^(ع|عربي|AR|Ar|ar)\s*[::]\s*/, "").trim()); return; }
+      ar.push(t);
+    });
+    out.ar = ar.join("\n").trim();
+    out.en = en.join("\n").trim();
+    return out;
+  }
+
+  /* ---------------------------------------------------------
+     Chat rendering
+     --------------------------------------------------------- */
+  function scrollDown() { window.scrollTo(0, document.body.scrollHeight); }
+
+  function addUser(listEl, text) {
+    var wrap = document.createElement("div");
+    wrap.className = "msg user";
+    var b = document.createElement("div");
+    b.className = "bubble";
+    b.dir = "auto";
+    b.textContent = text;
+    wrap.appendChild(b);
+    listEl.appendChild(wrap);
+    scrollDown();
+  }
+
+  function addBot(listEl, raw, meta, visual, verdict, answer) {
+    var p = parseReply(raw);
+    var isPractice = meta === "تدريب";
+    var wrap = document.createElement("div");
+    wrap.className = "msg bot";
+    var card = document.createElement("div");
+    card.className = "pair";
+
+    var vis = parseVis(visual) || parseVis(p.vis);
+    if (vis && (vis.emo || vis.cap)) {
+      var vb = document.createElement("div");
+      vb.className = "visual";
+      if (vis.emo) {
+        var emo = document.createElement("div");
+        emo.className = "emo";
+        emo.textContent = vis.emo;
+        vb.appendChild(emo);
+      }
+      if (vis.cap) {
+        var vcap = document.createElement("div");
+        vcap.className = "cap";
+        vcap.textContent = vis.cap;
+        vb.appendChild(vcap);
+      }
+      card.appendChild(vb);
+    }
+
+    if (p.corr) {
+      var c = document.createElement("div");
+      c.className = "corr";
+      var cl = document.createElement("span");
+      cl.className = "lbl";
+      cl.textContent = "الصيغة الصحيحة";
+      var ct = document.createElement("div");
+      ct.dir = "ltr";
+      ct.textContent = p.corr;
+      var ctRow = document.createElement("div");
+      ctRow.className = "en-line";
+      ctRow.style.alignItems = "center";
+      ctRow.appendChild(ct);
+      ctRow.appendChild(speakBtn(p.corr, ""));
+      c.appendChild(cl); c.appendChild(ctRow);
+      card.appendChild(c);
+    }
+    if (p.ar) {
+      var a = document.createElement("div");
+      a.className = "pane ar";
+      var al = document.createElement("span");
+      al.className = "lbl";
+      al.textContent = "عربي";
+      var at = document.createElement("div");
+      at.textContent = p.ar;
+      a.appendChild(al); a.appendChild(at);
+      card.appendChild(a);
+    }
+    if (p.en) {
+      var e = document.createElement("div");
+      e.className = "pane en";
+      var el = document.createElement("span");
+      el.className = "lbl";
+      el.textContent = "English";
+      e.appendChild(el);
+      var lines = p.en.split(/\n+/);
+      var lastEn = -1;
+      for (var lj = 0; lj < lines.length; lj++) { if (String(lines[lj] || "").trim()) lastEn = lj; }
+      for (var li = 0; li < lines.length; li++) {
+        var lineTxt = String(lines[li] || "").trim();
+        if (!lineTxt) continue;
+        var row = document.createElement("div");
+        row.className = "en-line";
+        var tx = document.createElement("div");
+        tx.className = "txt";
+        tx.textContent = lineTxt;
+        row.appendChild(tx);
+        row.appendChild(speakBtn(lineTxt, (isPractice && li === lastEn) ? "اسمع التمرين" : ""));
+        e.appendChild(row);
+      }
+      card.appendChild(e);
+    }
+    if (!p.ar && !p.en && !p.corr) {
+      var plain = document.createElement("div");
+      plain.className = "pane ar";
+      plain.textContent = String(raw || "").trim();
+      card.appendChild(plain);
+    }
+
+    var tools = document.createElement("div");
+    tools.className = "msg-tools";
+    if (meta) {
+      var cap = document.createElement("span");
+      cap.className = "ghost";
+      cap.style.pointerEvents = "none";
+      cap.textContent = meta;
+      tools.appendChild(cap);
+    }
+    var cp = document.createElement("button");
+    cp.type = "button"; cp.className = "ghost"; cp.textContent = "نسخ";
+    cp.addEventListener("click", function () {
+      copyText((p.corr ? p.corr + "\n" : "") + (p.ar ? p.ar + "\n" : "") + (p.en || "")).then(function (ok) {
+        if (ok) toast("نُسخ النص"); else openCopySheet(p.ar + "\n" + p.en);
+      });
+    });
+    tools.appendChild(cp);
+    card.appendChild(tools);
+
+    wrap.appendChild(card);
+    listEl.appendChild(wrap);
+    scrollDown();
+    var vd = verdict || p.res;
+    if (!vd && p.corr && answer) {
+      var norm = function (x) {
+        return String(x || "").toLowerCase()
+          .replace(/[\u064B-\u0652\u0670]/g, "")
+          .replace(/[^\p{L}\p{N}\s]/gu, " ")
+          .replace(/\s+/g, " ").trim();
+      };
+      var av = norm(answer), cv = norm(p.corr);
+      if (av && cv) vd = (cv.indexOf(av) !== -1 || av.indexOf(cv) !== -1) ? "correct" : "wrong";
+    }
+    if (vd === "correct" || vd === "wrong") feedback(vd);
+  }
+
+  function addTyping(listEl) {
+    var wrap = document.createElement("div");
+    wrap.className = "msg bot";
+    var b = document.createElement("div");
+    b.className = "pair";
+    b.innerHTML = '<div class="pane ar"><span class="typing"><i></i><i></i><i></i></span></div>';
+    wrap.appendChild(b);
+    listEl.appendChild(wrap);
+    scrollDown();
+    return wrap;
+  }
+
+  /* ---------------------------------------------------------
+     Assistant transport: proxy first, own key as fallback
+     --------------------------------------------------------- */
+  function proxyReply(mode, messages, level, kind) {
+    var payload = { mode: mode, level: level || "", kind: kind || "", messages: messages.slice(-8) };
+    return fetchJSON(PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }, 30000).then(function (j) {
+      if (!j || !j.reply) throw new Error("proxy_shape");
+      return { reply: String(j.reply), visual: parseVis(j.visual), verdict: (j.verdict === "correct" || j.verdict === "wrong") ? j.verdict : "" };
+    }).catch(function (err) {
+      var e = new Error("proxy_fail");
+      e.status = err && err.status;
+      if (err && err.body && err.body.message) e.userMessage = err.body.message;
+      if (err && err.body && err.body.error === "rate_limited") { e.rate = err.body.retry_after || 30; e.userMessage = err.body.message; }
+      throw e;
+    });
+  }
+
+  function geminiReply(key, mode, messages, level, kind) {
+    var sys = mode === "student" ? studentSys(level, kind) : TEACHER_SYS;
+    var contents = messages.slice(-8).map(function (m) {
+      return { role: m.role === "user" ? "user" : "model", parts: [{ text: String(m.content).slice(0, 2000) }] };
+    });
+    var body = {
+      systemInstruction: { parts: [{ text: sys }] },
+      contents: contents,
+      generationConfig: { temperature: 0.4, maxOutputTokens: 600 }
+    };
+    var i = 0;
+    function attempt() {
+      var url = GEMINI + MODEL_CHAIN[i] + ":generateContent?key=" + encodeURIComponent(key);
+      return fetchJSON(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, 30000)
+        .then(function (j) {
+          var c = j && j.candidates && j.candidates[0];
+          var parts = (c && c.content && c.content.parts) || [];
+          var txt = parts.map(function (p) { return p.text || ""; }).join("").trim();
+          if (!txt) throw new Error("gemini_empty");
+          return { reply: txt, visual: null };
+        })
+        .catch(function (err) {
+          if (i + 1 < MODEL_CHAIN.length && err && (err.status === 404 || err.status === 400 || err.status >= 500)) { i++; return attempt(); }
+          throw err;
+        });
+    }
+    return attempt();
+  }
+
+  function askModel(mode, messages, level, kind) {
+    var key = store.get("tf.key.v1") || BUILTIN_KEY;
+    return proxyReply(mode, messages, level, kind).catch(function (err) {
+      if (!key) throw err;
+      return geminiReply(key, mode, messages, level, kind);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Screens
+     --------------------------------------------------------- */
+  function showScreen(name) {
+    if (typeof speech !== "undefined" && speech.stop) speech.stop();
+    ["teacher", "student", "about", "admin"].forEach(function (n) {
+      var el = $("#screen-" + n);
+      if (el) el.hidden = (n !== name);
+    });
+    $$(".seg-btn").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (name === "teacher") setTimeout(function () { try { $("#teacherInput").focus(); } catch (e) {} }, 60);
+    if (name === "student") setTimeout(function () { try { $("#studentInput").focus(); } catch (e) {} }, 60);
+    window.scrollTo(0, 0);
+  }
+  $$(".seg-btn").forEach(function (b) {
+    b.addEventListener("click", function () { showScreen(b.getAttribute("data-tab")); });
+  });
+
+  /* ---------------------------------------------------------
+     Conversations
+     --------------------------------------------------------- */
+  var state = {
+    level: "beginner",
+    kind: "words",
+    busy: { teacher: false, student: false },
+    chats: { teacher: [], student: [] }
+  };
+
+  var teacherList = $("#teacherList"), studentList = $("#studentList");
+  var teacherInput = $("#teacherInput"), studentInput = $("#studentInput");
+
+  function autoGrow(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 132) + "px";
+  }
+
+  function send(which, text) {
+    var raw = String(text || "").trim();
+    if (!raw || state.busy[which]) return;
+    var listEl = which === "teacher" ? teacherList : studentList;
+    var inputEl = which === "teacher" ? teacherInput : studentInput;
+    state.busy[which] = true;
+    inputEl.value = "";
+    autoGrow(inputEl);
+    addUser(listEl, raw);
+    state.chats[which].push({ role: "user", content: raw });
+    var typing = addTyping(listEl);
+
+    askModel(which, state.chats[which], state.level, state.kind).then(function (res) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      var reply = (res && res.reply) ? res.reply : String(res || "");
+      addBot(listEl, reply, which === "student" ? "تدريب" : "شرح", res && res.visual, res && res.verdict, which === "student" ? raw : "");
+      state.chats[which].push({ role: "assistant", content: reply });
+      state.busy[which] = false;
+    }).catch(function (err) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      state.busy[which] = false;
+      var msg = (err && err.userMessage) ? err.userMessage : "المساعد مشغول الآن. جرّب بعد لحظات، وإجاباتك السابقة محفوظة في الشاشة.";
+      addBot(listEl, "ع: " + msg, "حالة الخدمة");
+    });
+  }
+
+  function startPractice() {
+    if (state.busy.student) return;
+    var lv = state.level === "beginner" ? "مبتدئ" : state.level === "advanced" ? "متقدم" : "متوسط";
+    var kd = state.kind === "words" ? "كلمات" : state.kind === "correct" ? "تصحيح جملة" : "سؤال وجواب";
+    var kick = "تمرين جديد — المستوى: " + lv + " — النوع: " + kd;
+    state.chats.student.push({ role: "user", content: kick });
+    addUser(studentList, "تمرين جديد · " + lv + " · " + kd);
+    var typing = addTyping(studentList);
+    state.busy.student = true;
+    askModel("student", state.chats.student, state.level, state.kind).then(function (res) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      var reply = (res && res.reply) ? res.reply : String(res || "");
+      addBot(studentList, reply, "تدريب", res && res.visual, res && res.verdict);
+      state.chats.student.push({ role: "assistant", content: reply });
+      state.busy.student = false;
+    }).catch(function (err) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      state.busy.student = false;
+      var msg = (err && err.userMessage) ? err.userMessage : "المساعد مشغول الآن. جرّب «ابدأ تدريب جديد» بعد لحظات.";
+      addBot(studentList, "ع: " + msg, "حالة الخدمة");
+    });
+  }
+
+  $("#soundTop").addEventListener("click", toggleSound);
+  $("#soundRow").addEventListener("click", toggleSound);
+  paintSound();
+
+  $("#teacherSend").addEventListener("click", function () { send("teacher", teacherInput.value); });
+  $("#studentSend").addEventListener("click", function () { send("student", studentInput.value); });
+  teacherInput.addEventListener("input", function () { autoGrow(teacherInput); });
+  studentInput.addEventListener("input", function () { autoGrow(studentInput); });
+  teacherInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send("teacher", teacherInput.value); }
+  });
+  studentInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send("student", studentInput.value); }
+  });
+  $$("#teacherChips .chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      teacherInput.value = c.getAttribute("data-fill") || "";
+      autoGrow(teacherInput);
+      teacherInput.focus();
+    });
+  });
+  $("#startPractice").addEventListener("click", startPractice);
+
+  $$("#levels button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.level = b.getAttribute("data-level");
+      $$("#levels button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+    });
+  });
+  $$("#kinds .kind").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.kind = b.getAttribute("data-kind");
+      $$("#kinds .kind").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Admin (device-local only — see the notice on the screen)
+     --------------------------------------------------------- */
+  var ADMIN = {
+    name: "دكتورة ايمان الأحمر",
+    email: "Aleman201451@gmail.com",
+    builtin: null,
+    iters: 210000
+  };
+  var CRED_KEY = "tf.admin.v1";
+  var adminUnlocked = false;
+
+  function b64(buf) {
+    var bytes = new Uint8Array(buf), s = "";
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function unb64(s) {
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function newSalt() {
+    var u = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(u);
+    return b64(u.buffer);
+  }
+  function hashPass(pw, saltB64, iters) {
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey("raw", enc.encode(pw), { name: "PBKDF2" }, false, ["deriveBits"])
+      .then(function (k) {
+        return window.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: unb64(saltB64), iterations: iters, hash: "SHA-256" }, k, 256);
+      })
+      .then(function (bits) { return b64(bits); });
+  }
+  function sameHash(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+  function getCred() {
+    var raw = store.get(CRED_KEY);
+    if (raw) {
+      try {
+        var o = JSON.parse(raw);
+        if (o && o.salt && o.hash) return o;
+      } catch (e) {}
+    }
+    return ADMIN.builtin;
+  }
+  function cryptoReady() {
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues && window.TextEncoder);
+  }
+
+  function openAdmin() {
+    showScreen("admin");
+    var cred = getCred();
+    $("#adminGate").hidden = adminUnlocked;
+    $("#adminBody").hidden = !adminUnlocked;
+    $("#adminLoginBox").hidden = !!cred;
+    $("#adminSetupBox").hidden = !!cred;
+    $("#adminErr").textContent = "";
+    $("#adminSetupErr").textContent = "";
+    if (adminUnlocked) renderAdminPanel();
+  }
+  $("#adminLink").addEventListener("click", openAdmin);
+  $("#adminBack").addEventListener("click", function () { showScreen("about"); });
+
+  $("#adminLoginBtn").addEventListener("click", function () {
+    var cred = getCred();
+    var errEl = $("#adminErr");
+    errEl.textContent = "";
+    if (!cred) { errEl.textContent = "لم تُضبط كلمة مرور بعد على هذا الجهاز."; return; }
+    if (!cryptoReady()) { errEl.textContent = "هذا المتصفح لا يدعم تشفير كلمة المرور."; return; }
+    var email = ($("#adminEmail").value || "").trim().toLowerCase();
+    var pw = $("#adminPass").value || "";
+    if (email !== ADMIN.email.toLowerCase()) { errEl.textContent = "البريد الإداري غير صحيح."; return; }
+    if (!pw) { errEl.textContent = "اكتب كلمة المرور."; return; }
+    var btn = this;
+    btn.disabled = true; btn.textContent = "جارٍ التحقق…";
+    hashPass(pw, cred.salt, cred.iters || ADMIN.iters).then(function (h) {
+      btn.disabled = false; btn.textContent = "دخول";
+      if (sameHash(h, cred.hash)) { adminUnlocked = true; $("#adminPass").value = ""; openAdmin(); }
+      else { errEl.textContent = "كلمة المرور غير صحيحة."; }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "دخول";
+      errEl.textContent = "تعذّر التحقق على هذا المتصفح.";
+    });
+  });
+
+  $("#adminSetupBtn").addEventListener("click", function () {
+    var errEl = $("#adminSetupErr");
+    errEl.textContent = "";
+    if (!cryptoReady()) { errEl.textContent = "هذا المتصفح لا يدعم تشفير كلمة المرور."; return; }
+    var p1 = $("#setupPass1").value || "", p2 = $("#setupPass2").value || "";
+    if (p1.length < 8) { errEl.textContent = "كلمة المرور ٨ أحرف على الأقل."; return; }
+    if (p1 !== p2) { errEl.textContent = "الكلمتان غير متطابقتين."; return; }
+    var btn = this;
+    btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+    var salt = newSalt();
+    hashPass(p1, salt, ADMIN.iters).then(function (h) {
+      store.set(CRED_KEY, JSON.stringify({ salt: salt, hash: h, iters: ADMIN.iters, email: ADMIN.email }));
+      btn.disabled = false; btn.textContent = "حفظ وفتح الإعدادات";
+      $("#setupPass1").value = ""; $("#setupPass2").value = "";
+      adminUnlocked = true;
+      openAdmin();
+      toast("حُفظت كلمة المرور على هذا الجهاز");
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "حفظ وفتح الإعدادات";
+      errEl.textContent = "تعذّر الحفظ على هذا المتصفح.";
+    });
+  });
+
+  function renderAdminPanel() {
+    var cred = getCred();
+    $("#adminKey").value = store.get("tf.key.v1") || "";
+    var fp = $("#adminFingerprint");
+    fp.textContent = cred ? ("pbkdf2-sha256$" + (cred.iters || ADMIN.iters) + "$" + cred.salt + "$" + cred.hash) : "—";
+  }
+  $("#adminSaveKey").addEventListener("click", function () {
+    var v = ($("#adminKey").value || "").trim();
+    if (v) { store.set("tf.key.v1", v); $("#adminKeyMsg").textContent = "حُفظ المفتاح على هذا الجهاز."; }
+    else { store.del("tf.key.v1"); $("#adminKeyMsg").textContent = "لا يوجد مفتاح محلي؛ التطبيق يستخدم الوسيط."; }
+  });
+  $("#adminClearKey").addEventListener("click", function () {
+    store.del("tf.key.v1");
+    $("#adminKey").value = "";
+    $("#adminKeyMsg").textContent = "مُسح المفتاح.";
+  });
+  $("#adminCopyFingerprint").addEventListener("click", function () {
+    var t = $("#adminFingerprint").textContent;
+    if (!t || t === "—") { toast("لا توجد بصمة بعد"); return; }
+    copyText(t).then(function (ok) { toast(ok ? "نُسخت البصمة" : "تعذّر النسخ"); });
+  });
+  $("#adminLogout").addEventListener("click", function () { adminUnlocked = false; openAdmin(); });
+  $("#adminReset").addEventListener("click", function () {
+    store.del(CRED_KEY);
+    store.del("tf.key.v1");
+    adminUnlocked = false;
+    openAdmin();
+    toast("مُسحت بيانات المسؤول من هذا الجهاز");
+  });
+
+  /* ---------------------------------------------------------
+     Init
+     --------------------------------------------------------- */
+  function init() {
+    autoGrow(teacherInput);
+    autoGrow(studentInput);
+    addBot(teacherList, "ع: أهلاً بيك. اكتب أي كلمة أو قاعدة إنجليزية وأنا أشرحها بالمصري، أو ابعت جملة إنجليزي وأنا أصحّحها وأقول السبب.\nEN: Ask me anything about English.", "ترحيب");
+    if (!cryptoReady()) {
+      var n = document.createElement("div");
+      n.className = "notice";
+      n.style.marginTop = "12px";
+      n.textContent = "هذا المتصفح لا يدعم تشفير كلمة المرور، لذلك شاشة المسؤول غير متاحة فيه. التطبيق نفسه يعمل طبيعيًا.";
+      var gate = $("#adminGate");
+      if (gate && gate.parentNode) gate.parentNode.insertBefore(n, gate);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
